@@ -15,6 +15,130 @@ public class Shop extends javax.swing.JFrame {
      */
     public Shop() {
         initComponents();
+        setLocationRelativeTo(null);
+        addNavigationListeners();
+        addProductListeners();
+    }
+
+    private void addNavigationListeners() {
+        // Home nav
+        tab1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tab1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Home().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                tab1.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                tab1.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // About Us nav
+        jPanel3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new About().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel3.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel3.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // Contact Us nav
+        jPanel6.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Contact().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel6.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel6.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // Scarves category
+        jLabel25.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel25.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Scarves().setVisible(true);
+                dispose();
+            }
+        });
+    }
+
+    private void addProductListeners() {
+        // VIEW DETAILS - Table Runner
+        jPanel5.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new HandwovenTR().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel5.setBackground(new java.awt.Color(180, 120, 120));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel5.setBackground(new java.awt.Color(206, 145, 145));
+            }
+        });
+
+        // VIEW DETAILS - Tote Bag
+        jPanel9.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel9.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                javax.swing.JOptionPane.showMessageDialog(Shop.this,
+                    "ARTISAN WOVEN TOTE BAG\nPrice: ₱449.00\n\nThis beautiful handwoven tote bag is crafted by skilled local artisans.",
+                    "Product Details", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel9.setBackground(new java.awt.Color(180, 120, 120));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel9.setBackground(new java.awt.Color(206, 145, 145));
+            }
+        });
+
+        // VIEW DETAILS - Throw Pillows
+        jPanel11.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel11.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                javax.swing.JOptionPane.showMessageDialog(Shop.this,
+                    "HANDCRAFTED THROW PILLOWS\nPrice: ₱237.00\n\nSoft and beautifully woven throw pillows for your home.",
+                    "Product Details", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel11.setBackground(new java.awt.Color(180, 120, 120));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel11.setBackground(new java.awt.Color(206, 145, 145));
+            }
+        });
+
+        // VIEW DETAILS - Wall Hanging
+        jPanel13.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel13.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                javax.swing.JOptionPane.showMessageDialog(Shop.this,
+                    "RUSTIC WOVEN WALL HANGING\nPrice: ₱219.00\n\nA rustic handwoven wall hanging to decorate your space.",
+                    "Product Details", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel13.setBackground(new java.awt.Color(180, 120, 120));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel13.setBackground(new java.awt.Color(206, 145, 145));
+            }
+        });
     }
 
     /**

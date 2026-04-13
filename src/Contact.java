@@ -15,6 +15,127 @@ public class Contact extends javax.swing.JFrame {
      */
     public Contact() {
         initComponents();
+        setLocationRelativeTo(null);
+        addNavigationListeners();
+        addContactFormListeners();
+    }
+
+    private void addNavigationListeners() {
+        // Home nav
+        jPanel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Home().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel2.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel2.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // Shop nav
+        jPanel3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Shop().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel3.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel3.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // About Us nav
+        jPanel4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel4.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new About().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel4.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel4.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+    }
+
+    private void addContactFormListeners() {
+        // Add real input fields to the form panels
+        nameField = new javax.swing.JTextField();
+        emailField = new javax.swing.JTextField();
+        productField = new javax.swing.JTextField();
+        messageArea = new javax.swing.JTextArea();
+        messageArea.setLineWrap(true);
+        messageArea.setWrapStyleWord(true);
+
+        nameField.setFont(new java.awt.Font("Tahoma", 0, 12));
+        emailField.setFont(new java.awt.Font("Tahoma", 0, 12));
+        productField.setFont(new java.awt.Font("Tahoma", 0, 12));
+        messageArea.setFont(new java.awt.Font("Tahoma", 0, 12));
+
+        jPanel8.setLayout(new java.awt.BorderLayout());
+        jPanel8.add(nameField, java.awt.BorderLayout.CENTER);
+
+        jPanel9.setLayout(new java.awt.BorderLayout());
+        jPanel9.add(emailField, java.awt.BorderLayout.CENTER);
+
+        jPanel10.setLayout(new java.awt.BorderLayout());
+        jPanel10.add(productField, java.awt.BorderLayout.CENTER);
+
+        jPanel11.setLayout(new java.awt.BorderLayout());
+        jPanel11.add(new javax.swing.JScrollPane(messageArea), java.awt.BorderLayout.CENTER);
+
+        // Send Message button
+        jPanel12.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel12.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                handleSendMessage();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel12.setBackground(new java.awt.Color(180, 120, 120));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel12.setBackground(new java.awt.Color(206, 145, 145));
+            }
+        });
+    }
+
+    private void handleSendMessage() {
+        String name = nameField.getText().trim();
+        String email = emailField.getText().trim();
+        String product = productField.getText().trim();
+        String message = messageArea.getText().trim();
+
+        if (name.isEmpty() || email.isEmpty() || message.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please fill in Name, Email, and Message fields.",
+                "Incomplete Form", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (!email.contains("@") || !email.contains(".")) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please enter a valid email address.",
+                "Invalid Email", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        javax.swing.JOptionPane.showMessageDialog(this,
+            "Thank you, " + name + "!\nYour message has been sent successfully.\nWe'll get back to you at " + email + " soon.",
+            "Message Sent", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+        nameField.setText("");
+        emailField.setText("");
+        productField.setText("");
+        messageArea.setText("");
     }
 
     /**
@@ -541,4 +662,10 @@ public class Contact extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     // End of variables declaration//GEN-END:variables
+
+    // Custom form fields
+    private javax.swing.JTextField nameField;
+    private javax.swing.JTextField emailField;
+    private javax.swing.JTextField productField;
+    private javax.swing.JTextArea messageArea;
 }

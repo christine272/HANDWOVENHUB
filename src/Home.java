@@ -15,6 +15,70 @@ public class Home extends javax.swing.JFrame {
      */
     public Home() {
         initComponents();
+        setLocationRelativeTo(null);
+        addNavigationListeners();
+    }
+
+    private void addNavigationListeners() {
+        // Shop nav
+        tab2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        tab2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Shop().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                tab2.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                tab2.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // About Us nav
+        jPanel4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel4.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new About().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel4.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel4.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // Contact Us nav
+        jPanel5.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Contact().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel5.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel5.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // Log In button
+        jPanel6.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new LogIn().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel6.setBackground(new java.awt.Color(180, 120, 120));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel6.setBackground(new java.awt.Color(206, 145, 145));
+            }
+        });
     }
 
     /**

@@ -15,6 +15,138 @@ public class LogIn extends javax.swing.JFrame {
      */
     public LogIn() {
         initComponents();
+        setLocationRelativeTo(null);
+        addLoginListeners();
+    }
+
+    private void addLoginListeners() {
+        usernameField = new javax.swing.JTextField();
+        passwordField = new javax.swing.JPasswordField();
+
+        // ── Placeholder setup ────────────────────────────────────────────────
+        final String userPlaceholder = "Enter username";
+        final String passPlaceholder = "Enter password";
+        final java.awt.Color placeholderColor = new java.awt.Color(180, 150, 150);
+        final java.awt.Color activeColor      = new java.awt.Color(127, 61, 61);
+
+        // Username placeholder
+        usernameField.setText(userPlaceholder);
+        usernameField.setForeground(placeholderColor);
+        usernameField.setFont(new java.awt.Font("Tahoma", java.awt.Font.ITALIC, 12));
+        usernameField.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (usernameField.getText().equals(userPlaceholder)) {
+                    usernameField.setText("");
+                    usernameField.setForeground(activeColor);
+                    usernameField.setFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+                }
+            }
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (usernameField.getText().isEmpty()) {
+                    usernameField.setText(userPlaceholder);
+                    usernameField.setForeground(placeholderColor);
+                    usernameField.setFont(new java.awt.Font("Tahoma", java.awt.Font.ITALIC, 12));
+                }
+            }
+        });
+
+        // Password placeholder — show as plain text hint, switch to password on focus
+        passwordField.setEchoChar((char) 0); // show placeholder as readable text
+        passwordField.setText(passPlaceholder);
+        passwordField.setForeground(placeholderColor);
+        passwordField.setFont(new java.awt.Font("Tahoma", java.awt.Font.ITALIC, 12));
+        passwordField.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (new String(passwordField.getPassword()).equals(passPlaceholder)) {
+                    passwordField.setText("");
+                    passwordField.setEchoChar('●'); // hide password
+                    passwordField.setForeground(activeColor);
+                    passwordField.setFont(new java.awt.Font("Tahoma", java.awt.Font.PLAIN, 12));
+                }
+            }
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (passwordField.getPassword().length == 0) {
+                    passwordField.setEchoChar((char) 0);
+                    passwordField.setText(passPlaceholder);
+                    passwordField.setForeground(placeholderColor);
+                    passwordField.setFont(new java.awt.Font("Tahoma", java.awt.Font.ITALIC, 12));
+                }
+            }
+        });
+
+        jPanel3.setLayout(new java.awt.BorderLayout());
+        jPanel3.add(usernameField, java.awt.BorderLayout.CENTER);
+
+        jPanel4.setLayout(new java.awt.BorderLayout());
+        jPanel4.add(passwordField, java.awt.BorderLayout.CENTER);
+
+        // Login button
+        jPanel5.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) { handleLogin(); }
+            public void mouseEntered(java.awt.event.MouseEvent evt) { jPanel5.setBackground(new java.awt.Color(180, 120, 120)); }
+            public void mouseExited(java.awt.event.MouseEvent evt)  { jPanel5.setBackground(new java.awt.Color(206, 145, 145)); }
+        });
+
+        // Forgot Password
+        jPanel6.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                javax.swing.JOptionPane.showMessageDialog(LogIn.this,
+                    "Please contact handwovenhub@gmail.com to reset your password.",
+                    "Forgot Password", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
+
+        // Create New Account → Register screen
+        jPanel7.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel7.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Register().setVisible(true);
+                dispose();
+            }
+        });
+    }
+
+    private void handleLogin() {
+        String userPlaceholder = "Enter username";
+        String passPlaceholder = "Enter password";
+
+        String username = usernameField.getText().trim();
+        String password = new String(passwordField.getPassword()).trim();
+
+        // Ignore if still showing placeholder
+        if (username.equals(userPlaceholder)) username = "";
+        if (password.equals(passPlaceholder)) password = "";
+
+        if (username.isEmpty() || password.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Please enter both username and password.",
+                "Login Error", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        String[] result = DatabaseManager.getInstance().loginUser(username, password);
+        if (result != null) {
+            int id = Integer.parseInt(result[0]);
+            SessionManager.getInstance().login(id, result[1], result[2], result[3]);
+
+            if ("admin".equals(result[3])) {
+                new AdminDashboard().setVisible(true);
+            } else {
+                new CustomerDashboard().setVisible(true);
+            }
+            dispose();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Invalid username or password.",
+                "Login Failed", javax.swing.JOptionPane.ERROR_MESSAGE);
+            // Reset password field back to placeholder
+            passwordField.setEchoChar((char) 0);
+            passwordField.setText(passPlaceholder);
+            passwordField.setForeground(new java.awt.Color(180, 150, 150));
+            passwordField.setFont(new java.awt.Font("Tahoma", java.awt.Font.ITALIC, 12));
+        }
     }
 
     /**
@@ -67,7 +199,6 @@ public class LogIn extends javax.swing.JFrame {
         jLabel1.setText("Member Login");
 
         jLabel2.setForeground(new java.awt.Color(127, 61, 61));
-        jLabel2.setText("username");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -87,7 +218,6 @@ public class LogIn extends javax.swing.JFrame {
         );
 
         jLabel3.setForeground(new java.awt.Color(127, 61, 61));
-        jLabel3.setText("password");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -329,4 +459,8 @@ public class LogIn extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     // End of variables declaration//GEN-END:variables
+
+    // Custom input fields
+    private javax.swing.JTextField usernameField;
+    private javax.swing.JPasswordField passwordField;
 }

@@ -15,6 +15,88 @@ public class HandwovenTR extends javax.swing.JFrame {
      */
     public HandwovenTR() {
         initComponents();
+        setLocationRelativeTo(null);
+        addNavigationListeners();
+        addCartListener();
+    }
+
+    private void addNavigationListeners() {
+        // Home nav
+        jPanel2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Home().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel2.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel2.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // Shop nav
+        jPanel3.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel3.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Shop().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel3.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel3.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // About Us nav
+        jPanel4.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel4.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new About().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel4.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel4.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // Contact Us nav
+        jPanel5.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Contact().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel5.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel5.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+    }
+
+    private void addCartListener() {
+        jPanel9.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel9.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                javax.swing.JOptionPane.showMessageDialog(HandwovenTR.this,
+                    "HANDWOVEN TABLE RUNNER has been added to your cart!\nPrice: ₱245.00",
+                    "Added to Cart", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel9.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel9.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
     }
 
     /**

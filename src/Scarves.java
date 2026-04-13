@@ -15,6 +15,121 @@ public class Scarves extends javax.swing.JFrame {
      */
     public Scarves() {
         initComponents();
+        setLocationRelativeTo(null);
+        addNavigationListeners();
+        addProductListeners();
+    }
+
+    private void addNavigationListeners() {
+        // Home nav
+        jPanel5.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Home().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel5.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel5.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // Shop nav
+        jPanel6.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Shop().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel6.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel6.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // About Us nav
+        jPanel7.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel7.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new About().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel7.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel7.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+
+        // Contact Us nav
+        jPanel8.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel8.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                new Contact().setVisible(true);
+                dispose();
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel8.setBackground(new java.awt.Color(200, 50, 50));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel8.setBackground(new java.awt.Color(168, 35, 35));
+            }
+        });
+    }
+
+    private void addProductListeners() {
+        // VIEW DETAILS - Boho Fringe Scarf
+        jPanel10.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel10.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                javax.swing.JOptionPane.showMessageDialog(Scarves.this,
+                    "BOHO FRINGE SCARF\nPrice: ₱129.00\n\nA beautiful boho-style fringe scarf handwoven by local artisans.",
+                    "Product Details", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel10.setBackground(new java.awt.Color(180, 120, 120));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel10.setBackground(new java.awt.Color(206, 145, 145));
+            }
+        });
+
+        // VIEW DETAILS - Indigo Shibori Scarf
+        jPanel11.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel11.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                javax.swing.JOptionPane.showMessageDialog(Scarves.this,
+                    "INDIGO SHIBORI SCARF\nPrice: ₱146.00\n\nA stunning indigo shibori-dyed scarf with intricate patterns.",
+                    "Product Details", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel11.setBackground(new java.awt.Color(180, 120, 120));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel11.setBackground(new java.awt.Color(206, 145, 145));
+            }
+        });
+
+        // VIEW DETAILS - Autumn Harvest Scarf
+        jPanel12.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel12.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                javax.swing.JOptionPane.showMessageDialog(Scarves.this,
+                    "AUTUMN HARVEST SCARF\nPrice: ₱158.00\n\nWarm autumn tones woven into a cozy and stylish scarf.",
+                    "Product Details", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel12.setBackground(new java.awt.Color(180, 120, 120));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel12.setBackground(new java.awt.Color(206, 145, 145));
+            }
+        });
     }
 
     /**

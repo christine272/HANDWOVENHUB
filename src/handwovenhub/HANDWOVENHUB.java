@@ -1,21 +1,8 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package handwovenhub;
 
 /**
- *
- * @author NEC
+ * Legacy class kept for reference. Entry point is now Main.java (default package).
  */
 public class HANDWOVENHUB {
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String[] args) {
-        // TODO code application logic here
-    }
-    
+    // Application is launched from Main.java
 }
